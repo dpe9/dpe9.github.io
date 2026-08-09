@@ -5,8 +5,10 @@ layout: default
 <h1>{{ autor.nombre | default: page.slug }}</h1>
 {% if autor.bio %}<p class="meta">{{ autor.bio }}</p>{% endif %}
 {% assign trabajos = site.trabajos | where: "author", page.slug | sort: "date" | reverse %}
+{% if trabajos.size > 0 %}
 <ul class="trabajos">
 {% for t in trabajos %}
   <li><a href="{{ t.url | relative_url }}">{{ t.title }}</a> — {% include fecha.html date=t.date %}</li>
 {% endfor %}
 </ul>
+{% endif %}
