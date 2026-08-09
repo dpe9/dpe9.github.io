@@ -1,4 +1,20 @@
 ---
 layout: default
 ---
-<p>Sitio en construcción.</p>
+{% for par in site.data.autores %}
+{% assign slug = par[0] %}
+{% assign autor = par[1] %}
+{% assign trabajos = site.trabajos | where: "author", slug | sort: "date" | reverse %}
+<section>
+  <h2><a href="{{ '/autores/' | append: slug | append: '/' | relative_url }}">{{ autor.nombre }}</a></h2>
+  {% if trabajos.size > 0 %}
+  <ul class="trabajos">
+  {% for t in trabajos %}
+    <li><a href="{{ t.url | relative_url }}">{{ t.title }}</a> — {% include fecha.html date=t.date %}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endfor %}
+
+<p class="meta"><a href="{{ '/acerca/' | relative_url }}">Acerca de este sitio</a></p>
