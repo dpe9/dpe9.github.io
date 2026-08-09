@@ -1,0 +1,12 @@
+title: Diplomado en Periodismo Especializado en el Entorno Digital
+description: Trabajos del diplomado
+lang: es
+url: ""
+baseurl: ""
+
+exclude:
+  - docs/
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
