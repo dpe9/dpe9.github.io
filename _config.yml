@@ -10,3 +10,15 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor/
+
+collections:
+  trabajos:
+    output: true
+    permalink: /trabajos/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: trabajos
+    values:
+      layout: trabajo
