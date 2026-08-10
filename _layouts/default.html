@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
 {% include seo.html %}
+{% if page.url == "/" %}<meta name="google-site-verification" content="bWaTmUJwq2R3_sYM1_R02EI22_P2MEUc76kWoFoHxyk">
+{% endif %}
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/estilo.css' | relative_url }}">
 </head>
