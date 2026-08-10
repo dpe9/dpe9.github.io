@@ -1,56 +1,125 @@
+:root {
+  --tinta: #1a1a1a;
+  --gris: #666;
+  --raya: #ddd;
+  --acento: #96341c;
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #111;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--tinta);
   background: #fff;
 }
 
 header.sitio {
-  max-width: 34rem;
+  max-width: 38rem;
   margin: 0 auto;
-  padding: 1.5rem 1rem 0;
+  padding: 1.25rem 1rem 0.75rem;
+  border-bottom: 1px solid var(--raya);
 }
 
 header.sitio a {
-  color: #111;
+  color: var(--tinta);
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 main {
-  max-width: 34rem;
+  max-width: 38rem;
   margin: 0 auto;
   padding: 0 1rem 4rem;
 }
 
-a { color: #0645ad; }
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: #b0b0b0;
+}
+
+a:hover {
+  color: var(--acento);
+  text-decoration-color: var(--acento);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
 
 h1 {
-  font-size: 1.6rem;
-  line-height: 1.3;
-  margin: 2rem 0 0.5rem;
+  font-size: clamp(1.6rem, 4.5vw + 0.5rem, 2.1rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 2.5rem 0 0.75rem;
 }
 
 h2 {
-  font-size: 1.2rem;
-  margin: 2rem 0 0.5rem;
+  font-size: 1.1rem;
+  margin: 2.75rem 0 0.75rem;
 }
 
+h2 a { text-decoration: none; }
+h2 a:hover { text-decoration: underline; }
+
 .meta {
-  color: #555;
+  font-size: 0.85rem;
+  color: var(--gris);
   margin: 0 0 2rem;
 }
+
+.firma {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+}
+
+.firma a { text-decoration: none; }
+.firma a:hover { text-decoration: underline; }
 
 ul.trabajos {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
-ul.trabajos li { margin: 0.5rem 0; }
+ul.trabajos li { margin: 1.1rem 0; }
+
+ul.trabajos a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+ul.trabajos a:hover { text-decoration: underline; }
+
+article > .meta + p {
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: #444;
+}
+
+article hr {
+  border: 0;
+  border-top: 1px solid var(--raya);
+  width: 5rem;
+  margin: 2.25rem 0;
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--raya);
+  color: #444;
+}
 
 .oculto {
   position: absolute;

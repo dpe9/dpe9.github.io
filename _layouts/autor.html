@@ -8,7 +8,7 @@ layout: default
 {% if trabajos.size > 0 %}
 <ul class="trabajos">
 {% for t in trabajos %}
-  <li><a href="{{ t.url | relative_url }}">{{ t.title }}</a> — {% include fecha.html date=t.date %}</li>
+  <li><a href="{{ t.url | relative_url }}">{{ t.title }}</a></li>
 {% endfor %}
 </ul>
 {% endif %}
