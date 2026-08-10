@@ -2,6 +2,7 @@
 layout: default
 title: Acerca de
 permalink: /acerca/
+description: Qué es este sitio, quiénes escriben aquí y bajo qué términos se publican los trabajos del diplomado.
 ---
 
 # Acerca de este sitio

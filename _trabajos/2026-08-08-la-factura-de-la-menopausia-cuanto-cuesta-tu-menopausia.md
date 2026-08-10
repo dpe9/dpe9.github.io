@@ -2,6 +2,7 @@
 title: "La factura de la menopausia / ¿Cuánto cuesta tu menopausia?"
 author: wendy-rayon-garay
 date: 2026-08-08
+description: El gasto de bolsillo que las mujeres deben pagar cuando transitan el final de la edad reproductiva.
 ---
 
 *El gasto de bolsillo que las mujeres deben pagar cuando transitan el final de la edad reproductiva*

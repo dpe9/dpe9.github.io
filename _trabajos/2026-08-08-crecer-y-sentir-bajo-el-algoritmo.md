@@ -2,6 +2,7 @@
 title: "Crecer y sentir bajo el algoritmo"
 author: adelaido-martinez-huiron
 date: 2026-08-08
+description: Salud emocional, representación y pertenencia en las infancias y adolescencias LGBTQ+ mexicanas en la era de la hiperconectividad.
 ---
 
 *Salud emocional, representación y pertenencia en las infancias y adolescencias LGBTQ+ mexicanas en la era de la hiperconectividad.*

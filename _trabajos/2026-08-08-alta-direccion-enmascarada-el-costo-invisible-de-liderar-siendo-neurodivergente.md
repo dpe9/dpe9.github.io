@@ -2,6 +2,7 @@
 title: "Alta dirección enmascarada: el costo invisible de liderar siendo neurodivergente"
 author: andrea-gonzalez-segura
 date: 2026-08-08
+description: Las lagunas en la fiscalización de los derechos laborales en México invisibilizan la exclusión de directivas con TEA nivel 1 y TDAH en la era del trabajo híbrido.
 ---
 
 *Las lagunas en la fiscalización de los derechos laborales en México invisibilizan la exclusión de directivas con Trastorno del Espectro Autista (TEA) en nivel 1 y Trastorno por Déficit de Atención e Hiperactividad (TDAH) en la era del trabajo híbrido.*

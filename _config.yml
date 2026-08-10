@@ -1,5 +1,5 @@
 title: Diplomado en Periodismo Especializado en el Entorno Digital
-description: Trabajos del diplomado
+description: Trabajos de los y las estudiantes del Diplomado en Periodismo Especializado en el Entorno Digital.
 lang: es
 url: "https://dpe9.github.io"
 baseurl: ""
@@ -10,6 +10,9 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor/
+
+plugins:
+  - jekyll-sitemap
 
 collections:
   trabajos:

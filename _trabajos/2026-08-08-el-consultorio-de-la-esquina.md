@@ -2,6 +2,7 @@
 title: "El consultorio de la esquina"
 author: jistark
 date: 2026-08-08
+description: Un modelo de negocio convirtió la farmacia en la puerta de entrada a la atención primaria en México. En Chile no echó raíz, y la diferencia la marcó la ley.
 ---
 
 *Un modelo de negocio convirtió la farmacia en la puerta de entrada a la atención primaria de millones de personas en México. El mismo modelo se ensayó en Chile y no echó raíz. La diferencia la marcó la ley.*
