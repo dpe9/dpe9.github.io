@@ -5,3 +5,4 @@ Gemfile.lock
 vendor/
 .bundle/
 .remember/
+.DS_Store
