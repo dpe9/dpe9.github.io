@@ -206,10 +206,11 @@ button:disabled { cursor: default; opacity: .54; }
 .button.tour { border-color: #bfc7df; color: var(--cream); background: transparent; }
 .button.tour:hover { background: #31416a; }
 .button.tour:focus-visible { outline-color: var(--cream); }
-.pitch-controls { display: flex; align-items: center; gap: 5px; }
-.button.pitch-script { color: var(--cream); background: transparent; border-color: transparent; }
-.button.pitch-script:hover { background: #31416a; }
-.button.pitch-script:focus-visible { outline-color: var(--cream); }
+.demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.demo-mode #import-open { visibility: hidden; }
+.button.demo-exit { color: var(--cream); background: transparent; border-color: transparent; }
+.button.demo-exit:hover { background: #31416a; }
+.button.demo-exit:focus-visible { outline-color: var(--cream); }
 .plain {
   border: 0; background: transparent; color: var(--blue); padding: 0;
   text-decoration: underline; text-underline-offset: 3px; font-size: 13px;
@@ -221,7 +222,6 @@ button:disabled { cursor: default; opacity: .54; }
   background: #e5eafa; padding: 7px 16px;
   color: var(--navy); border: 1px solid var(--line); border-top: 0; font-size: 13px;
 }
-#pitch-time { font: 620 12px/1.35 var(--mono); flex: none; }
 .workspace {
   display: grid;
   grid-template-columns: clamp(219px, 20%, 292px) minmax(0, 1fr) clamp(240px, 22%, 324px);
@@ -235,6 +235,15 @@ button:disabled { cursor: default; opacity: .54; }
 .rail-head { display: flex; gap: 10px; justify-content: space-between; align-items: baseline; padding-bottom: 11px; }
 .rail-head h2 { font-size: 15px; font-weight: 720; }
 #source-count { color: var(--muted); font-size: 12px; }
+.demo-mode .filters { display: none; }
+.demo-filters { display: grid; gap: 4px; margin-block: 9px 12px; font-size: 12px; }
+.demo-rounds { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.demo-rounds span { font-weight: 650; margin-right: 3px; }
+.demo-rounds button { min-width: 29px; min-height: 30px; border: 1px solid var(--line); background: var(--sheet); }
+.demo-rounds button[aria-pressed=true] { color: white; background: var(--blue); border-color: var(--blue); }
+.demo-filters label { font-weight: 650; }
+.demo-filters select { background: var(--sheet); color: var(--ink); border: 1px solid #a9a497; font: inherit; min-height: 34px; }
+.demo-mode .source-row { min-height: 48px; padding: 7px 8px; }
 #search {
   width: 100%; min-width: 0; min-height: 42px;
   background: var(--sheet); border: 1px solid #a9a497;
@@ -316,6 +325,17 @@ mark { background: #f4e2ac; color: var(--ink); }
 .document img { display: block; width: min(100%, 560px); max-height: 310px; object-fit: contain; object-position: left; }
 .document figcaption { color: var(--muted); font-size: 12px; margin: 3px 0 10px; }
 .document a { display: inline-flex; align-items: center; min-height: 40px; font-size: 13px; }
+.demo-mode .document blockquote { background: var(--side); margin-block: 13px; padding: 18px 19px; font-size: clamp(18px, 2.2vw, 26px); }
+.demo-document-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.demo-attachment { border: 1px solid var(--line); background: var(--paper); margin-top: 14px; padding: 12px 14px; font-size: 13px; }
+.demo-attachment h4 { margin: 0 0 5px; font-size: 14px; }
+.demo-attachment p + p { margin-top: 5px; }
+#demo-citation-label { font-weight: 670; }
+#demo-citation-text { display: block; width: 100%; margin-top: 6px; padding: 7px; border: 1px solid var(--line); background: var(--sheet); font-size: 13px; }
+#demo-origin dt:not(:first-child) { margin-top: 6px; }
+#demo-origin .evidence-time { margin-bottom: 0; }
+#demo-link-status { color: var(--blue); font-weight: 700; }
+#demo-export p { margin-bottom: 7px; }
 .empty { color: var(--muted); font-size: 13px; padding-block: 10px; }
 .footer { color: var(--muted); display: flex; justify-content: space-between; gap: 9px; padding: 11px 0 20px; font-size: 12px; }
 .report { border: 1px solid var(--line); border-top: 0; background: var(--sheet); min-height: 470px; padding: 25px clamp(15px, 3vw, 35px); }
@@ -376,12 +396,10 @@ dialog input, dialog textarea {
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .dialog-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
 dialog .form-error { color: #802821; margin-top: 10px; }
-#pitch-script-dialog { width: min(690px, calc(100% - 28px)); }
-#pitch-script-line { margin-block: 14px; color: var(--ink); font: 530 clamp(20px, 3vw, 30px)/1.4 var(--display); }
-#pitch-script-next { line-height: 1.4; }
-.pitch-script-actions { gap: 6px; flex-wrap: wrap; }
-#pitch-chapter { max-width: 100%; margin-right: auto; border: 1px solid var(--line); background: var(--sheet); font: inherit; font-size: 13px; }
-#pitch-popup { margin-top: 12px; }
+@media (min-width: 1000px) {
+  .demo-controls { flex: none; }
+  .demo-mode .promise h1 { font-size: clamp(32px, 3.35vw, 46px); }
+}
 @media (max-width: 1000px) {
   .workspace { grid-template-columns: minmax(180px, 25%) minmax(0, 1fr); }
   .inspector { grid-column: 2; border-top: 1px solid var(--line); border-left: 0; }
@@ -423,16 +441,12 @@ dialog .form-error { color: #802821; margin-top: 10px; }
       <h1>Publicidad de apuestas, con fuente</h1>
       <p>Localiza una mención en la transmisión y cita el segundo exacto con su grabación.</p>
     </div>
-    <div class="pitch-controls" aria-label="Controles del pitch">
-      <button type="button" id="pitch-script" class="button pitch-script">Guion</button>
-      <button type="button" id="tour" class="button tour">Iniciar pitch · 5 min</button>
-      <button type="button" id="pitch-exit" class="button pitch-script" hidden>Salir</button>
+    <div class="demo-controls" aria-label="Controles de demostración">
+      <button type="button" id="tour" class="button tour">Iniciar demostración</button>
+      <button type="button" id="demo-exit" class="button demo-exit" hidden>Volver al archivo</button>
     </div>
   </header>
-  <div id="pitch-status" class="tour-message" hidden>
-    <span id="tour-message" role="status"></span>
-    <span id="pitch-time" aria-hidden="true">00:00 / 05:00</span>
-  </div>
+  <div id="demo-status" class="tour-message" role="status" hidden>Demostración · Datos simulados</div>
   <section id="archive" class="workspace" aria-label="Archivo de evidencia">
     <aside class="sources" aria-labelledby="source-list-title">
       <div class="rail-head">
@@ -445,6 +459,21 @@ dialog .form-error { color: #802821; margin-top: 10px; }
         <button type="button" data-filter="all" aria-pressed="true">Todas</button>
         <button type="button" data-filter="video" aria-pressed="false">Videos</button>
         <button type="button" data-filter="document" aria-pressed="false">Comunicados</button>
+      </div>
+      <div id="demo-filters" class="demo-filters" hidden>
+        <div id="demo-rounds" class="demo-rounds" role="group" aria-label="Jornadas">
+          <span>Jornadas</span>
+          <button type="button" data-round="1" aria-pressed="false" aria-label="Jornada 1">1</button>
+          <button type="button" data-round="2" aria-pressed="false" aria-label="Jornada 2">2</button>
+          <button type="button" data-round="3" aria-pressed="false" aria-label="Jornada 3">3</button>
+          <button type="button" data-round="4" aria-pressed="false" aria-label="Jornada 4">4</button>
+        </div>
+        <label for="demo-relation">Vínculo comercial</label>
+        <select id="demo-relation">
+          <option value="">Todos los vínculos</option>
+          <option>Sin confirmar</option>
+          <option>Confirmado</option>
+        </select>
       </div>
       <ul id="source-list" class="source-list"></ul>
     </aside>
@@ -478,6 +507,21 @@ dialog .form-error { color: #802821; margin-top: 10px; }
           <figcaption id="document-credit"></figcaption>
         </figure>
         <a id="document-link" target="_blank" rel="noopener noreferrer">Abrir comunicado original ↗</a>
+        <div id="demo-document" hidden>
+          <div class="demo-document-actions">
+            <button type="button" id="demo-open-source" class="button quiet" aria-expanded="false" aria-controls="demo-source-card">Abrir fuente</button>
+            <button type="button" id="demo-copy-citation" class="button quiet" aria-controls="demo-citation-card">Copiar cita</button>
+          </div>
+          <section id="demo-source-card" class="demo-attachment" aria-labelledby="demo-source-label" hidden>
+            <h4 id="demo-source-label">Fuente de muestra</h4>
+            <p id="demo-source-meta" class="meta"></p>
+            <p id="demo-source-context"></p>
+          </section>
+          <section id="demo-citation-card" class="demo-attachment" aria-labelledby="demo-citation-label" hidden>
+            <label id="demo-citation-label" for="demo-citation-text">Cita para el informe</label>
+            <textarea id="demo-citation-text" rows="3" readonly></textarea>
+          </section>
+        </div>
       </article>
       <p id="missing-source" class="empty" hidden>No hay fuentes que coincidan con la búsqueda.</p>
     </section>
@@ -489,10 +533,18 @@ dialog .form-error { color: #802821; margin-top: 10px; }
         <h3 id="evidence-title"></h3>
         <p id="evidence-finding"></p>
         <blockquote id="evidence-quote" hidden></blockquote>
+        <div id="demo-evidence-meta" hidden>
+          <dl id="demo-origin">
+            <dt>Difundió</dt><dd id="demo-publisher"></dd>
+            <dt>Fecha de captura</dt><dd id="demo-date"></dd>
+            <dt>Minuto de la grabación</dt><dd id="demo-minute" class="evidence-time"></dd>
+          </dl>
+          <dl id="demo-commercial"><dt>Vínculo comercial</dt><dd id="demo-link-status"></dd></dl>
+        </div>
         <button type="button" id="save-evidence" class="button primary">Añadir al informe</button>
         <dl>
-          <div><dt>Fuente</dt><dd id="evidence-source"></dd></div>
-          <div><dt>Alcance</dt><dd id="evidence-scope"></dd></div>
+          <div id="evidence-source-row"><dt>Fuente</dt><dd id="evidence-source"></dd></div>
+          <div id="evidence-scope-row"><dt>Alcance</dt><dd id="evidence-scope"></dd></div>
         </dl>
       </div>
       <p id="empty-evidence" class="empty">Selecciona un momento o marca el segundo actual.</p>
@@ -516,30 +568,16 @@ dialog .form-error { color: #802821; margin-top: 10px; }
       </div>
     </header>
     <div id="report-list"></div>
+    <div id="demo-export" class="demo-attachment" hidden>
+      <p>Informe de muestra preparado.</p>
+      <a id="demo-download" class="button quiet" download="sinazar-demostracion.html">Descargar informe HTML</a>
+    </div>
   </section>
   <footer class="footer"><span>Periodismo sobre el ecosistema de apuestas</span><span id="storage-status">Espacio de trabajo local</span></footer>
 </main>
 <div role="status" aria-live="polite" class="status" id="status" hidden></div>
 <div id="tour-pointer" class="tour-pointer" aria-hidden="true" hidden></div>
 <div id="tour-tip" class="tour-tip" aria-hidden="true" hidden></div>
-
-<dialog id="pitch-script-dialog" aria-labelledby="pitch-script-title">
-  <header class="dialog-head">
-    <h2 id="pitch-script-title">Guion de presentación</h2>
-    <button class="plain" type="button" data-close="pitch-script-dialog">Cerrar</button>
-  </header>
-  <p id="pitch-script-position"></p>
-  <p id="pitch-script-line"></p>
-  <p id="pitch-script-next"></p>
-  <div class="dialog-actions pitch-script-actions">
-    <label class="sr-only" for="pitch-chapter">Saltar a un bloque del pitch</label>
-    <select id="pitch-chapter"></select>
-    <button type="button" class="button quiet" id="pitch-prev">Anterior</button>
-    <button type="button" class="button primary" id="pitch-dialog-play">Iniciar</button>
-    <button type="button" class="button quiet" id="pitch-next">Siguiente</button>
-  </div>
-  <button class="plain" type="button" id="pitch-popup">Abrir guion en otra ventana</button>
-</dialog>
 
 <dialog id="import-dialog" aria-labelledby="import-title">
   <form id="import-form">
@@ -894,8 +932,27 @@ dialog .form-error { color: #802821; margin-top: 10px; }
       : value;
   }
 
+  function simulatedReference(source) {
+    return [
+      source.publisher,
+      readableDate(source.date),
+      source.round != null ? `Jornada ${source.round}` : "",
+      source.minute,
+      `Vínculo comercial: ${source.relation || "Sin confirmar"}`
+    ];
+  }
+
   function renderSource(record) {
     const { source, key, media } = record;
+    if (source.demoOnly) {
+      const meta = simulatedReference(source).filter(Boolean).map(escaped).join(" · ");
+      return `<section class="source" id="${key}">
+<p class="demo-label">Datos simulados</p>
+<h3>${escaped(source.title || "Fuente simulada")}</h3>
+<p class="meta">${meta}</p>
+${source.sourceContext ? `<p>${escaped(source.sourceContext)}</p>` : ""}
+${source.excerpt ? `<blockquote>${escaped(source.excerpt)}</blockquote>` : ""}</section>`;
+    }
     const original = originalUrl(source.url);
     const origin = original ? `<a href="${escaped(original)}">Fuente original en línea</a>` : "";
     const poster = dataUri(source.poster, /^image\/(?:jpe?g|png|webp|gif|avif)$/i);
@@ -921,19 +978,24 @@ ${!recording && !link ? '<p class="meta">La fuente no está adjunta en esta copi
     const exact = timecode(entry.start);
     const finish = timecode(entry.end);
     const moment = exact && finish && finish !== exact ? `${exact}–${finish}` : exact;
-    const original = originalUrl(source?.url);
+    const original = source?.demoOnly ? "" : originalUrl(source?.url);
     let link = "";
-    if (record && source.kind === "video" && record.media && exact) {
+    if (source?.demoOnly) {
+      link = `<a href="#${record.key}">Ver fuente simulada</a>`;
+    } else if (record && source.kind === "video" && record.media && exact) {
       link = `<a href="#${record.key}" data-video="${record.key}-video" data-start="${entry.start}">Ver grabación en ${exact}</a>`;
     } else if (original) {
       link = `<a href="${escaped(original)}">Abrir fuente original</a>`;
     } else if (record) {
       link = `<a href="#${record.key}">Ver fuente adjunta</a>`;
     }
-    const meta = source ? [source.publisher, readableDate(source.date), moment].filter(Boolean).map(escaped).join(" · ") : "";
+    const citationFields = !source ? [] : source.demoOnly
+      ? simulatedReference(source) : [source.publisher, readableDate(source.date), moment];
+    const meta = citationFields.filter(Boolean).map(escaped).join(" · ");
     const instance = [source?.brand, source?.entity].filter(Boolean).map(escaped).join(" · ");
     return `<article id="hallazgo-${index + 1}">
 ${instance ? `<p class="eyebrow">${instance}</p>` : ""}
+${source?.demoOnly ? '<p class="demo-label">Datos simulados</p>' : ""}
 <h2>${escaped(entry.title || "Hallazgo")}</h2>
 ${entry.finding ? `<p class="finding">${escaped(entry.finding)}</p>` : ""}
 ${entry.quote ? `<blockquote>${escaped(entry.quote)}</blockquote>` : ""}
@@ -985,13 +1047,15 @@ document.addEventListener("click", (event) => {
       if (records.has(entry.sourceId)) continue;
       const source = sourcesById.get(entry.sourceId);
       if (!source) continue;
-      const media = await readMedia(source);
+      const media = source.demoOnly ? "" : await readMedia(source);
       records.set(entry.sourceId, { source, key: `fuente-${records.size + 1}`, media });
     }
 
     const name = escaped(String(title || "").trim() || "Informe de evidencia");
     const articles = findings.map((entry, index) => renderEntry(entry, index, records)).join("\n");
     const archive = [...records.values()].map(renderSource).join("\n");
+    const demoCount = findings.filter((entry) => records.get(entry.sourceId)?.source.demoOnly).length;
+    const demoLabel = demoCount ? `<p class="demo-label">Datos simulados${demoCount < findings.length ? " en las entradas marcadas" : ""}</p>` : "";
     return new Blob([`<!doctype html>
 <html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${name} · sinazar.bet</title>
@@ -1000,12 +1064,13 @@ document.addEventListener("click", (event) => {
 main{width:min(100%,54rem);margin:auto;padding:3rem clamp(1rem,5vw,3rem)}header{padding:0 0 1rem;border-bottom:2px solid #293e8c}
 h1,h2,h3{line-height:1.15;margin:.45rem 0 .8rem}h1{font-size:clamp(2rem,6vw,3.1rem)}h2{font-size:1.65rem}h3{font-size:1.25rem}
 .eyebrow,.meta{font-size:.84rem;color:#57534b}.eyebrow{font-weight:720;letter-spacing:.035em;margin:0}
+.demo-label{width:fit-content;margin:.45rem 0;padding:.15rem .6rem;border-radius:.3rem;background:#f4e6b5;color:#4a3610;font-size:.84rem;font-weight:750}
 article,.source{padding:1.35rem 0;border-bottom:1px solid #d0cbbf;break-inside:avoid}
 .finding,blockquote{white-space:pre-wrap}blockquote{margin:1rem 0;padding:.7rem 1rem;border-left:3px solid #293e8c;background:#e7ebf7}
 video{width:min(100%,45rem);max-height:75vh;background:#222d51}video::cue{color:white;background:rgba(16,27,24,.91)}a{color:#293e8c;text-underline-offset:.18em}a:focus-visible{outline:2px solid}
 #fuentes{margin-top:2.6rem}.source:target{outline:2px solid #293e8c;outline-offset:.35rem}@media print{body{background:white}main{width:100%;padding:0}video{display:none}}
 </style></head><body><main>
-<header><p class="eyebrow">sinazar.bet · Evidencia audiovisual</p><h1>${name}</h1><p class="meta">${findings.length} ${findings.length === 1 ? "hallazgo" : "hallazgos"}</p></header>
+<header><p class="eyebrow">sinazar.bet · Evidencia audiovisual</p><h1>${name}</h1><p class="meta">${findings.length} ${findings.length === 1 ? "hallazgo" : "hallazgos"}</p>${demoLabel}</header>
 ${articles || "<p>Este informe todavía no contiene hallazgos.</p>"}
 ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>` : ""}
 </main><script>${seekScript}</scr${"ipt"}></body></html>`], { type: "text/html;charset=utf-8" });
@@ -1014,7 +1079,7 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
   window.SinazarLibrary = { load, saveSource, saveEntry, deleteEntry, parseTranscript, makeCaptions, exportReport };
 })();
 </script>
-<script>window.SinazarPitch = [{"at":0,"section":"Qué hacemos y para quién","text":"El casino ya cabe en el celular. SinAzar está creando un servicio de monitoreo de publicidad de apuestas en México. Queremos ayudar a los equipos de investigación de organizaciones de derechos de la infancia a encontrar, verificar y citar esa publicidad justo cuando están cerrando un informe."},{"at":22,"section":"Qué hacemos y para quién","text":"Nuestro foco son los adolescentes de 12 a 17 años. Queremos que quienes investigan cómo circulan estas promociones sustenten sus hallazgos con fuentes que otras personas puedan revisar."},{"at":35,"section":"El problema y la idea","text":"Imaginen que durante el medio tiempo de un partido alguien anuncia un bono. Semanas después, una analista quiere documentarlo. Tiene que localizar el minuto exacto, buscar las condiciones de la oferta y averiguar si puede acreditar un patrocinio."},{"at":54,"section":"El problema y la idea","text":"Si el video o la oferta cambian, reconstruir qué se dijo y cuándo se vuelve más difícil. Nuestra idea es documentar la promoción mientras está visible y reunir en un solo registro la pieza, la oferta y la evidencia sobre quién la difundió o financió."},{"at":75,"section":"El problema y la idea","text":"En la ENCODAT 2025, el 6.9% de adolescentes de 12 a 17 y el 3.9% de adultos de 18 a 65 reportaron haber apostado durante el último año. La encuesta mide apuestas en general."},{"at":93,"section":"El problema y la idea","text":"¿Qué promociones podemos verificar?"},{"at":95,"section":"El producto en pantalla","text":"Abramos el archivo de SinAzar. Aquí podemos buscar entre grabaciones de transmisiones y comunicados de clubes.","action":"prepare"},{"at":103,"section":"El producto en pantalla","text":"Busquemos a Sepúlveda. La ficha de Caliente muestra una previa de Chivas donde la alineación y los momios comparten pantalla.","action":"search-caliente"},{"at":111,"section":"El producto en pantalla","text":"Veamos el fragmento sobre Sepúlveda. El video salta al tiempo marcado y el subtítulo permite seguir lo que dice el comentarista.","action":"clip-caliente"},{"at":120,"section":"El producto en pantalla","text":"Guardemos el fragmento en el informe. La cita conserva la grabación, la fecha y el intervalo donde aparece esa apuesta.","action":"save-caliente"},{"at":129,"section":"El producto en pantalla","text":"Ahora busquemos «50 estados». Esta segunda grabación muestra a DraftKings dentro de Fútbol Central, en una emisión de TUDN.","action":"search-draftkings"},{"at":138,"section":"El producto en pantalla","text":"Veamos el momento de la oferta. La pieza alude a Estados Unidos y sus condiciones indican que la disponibilidad depende del estado.","action":"clip-draftkings"},{"at":148,"section":"El producto en pantalla","text":"Añadamos esa segunda cita con su contexto. Cada clip acredita lo que aparece en pantalla. Medir a cuántos adolescentes llegó requeriría otros datos.","action":"save-draftkings"},{"at":158,"section":"El producto en pantalla","text":"Abramos el informe. Las dos entradas tienen los mismos campos, de modo que la analista puede comparar piezas y verificar cada afirmación.","action":"open-report"},{"at":167,"section":"El producto en pantalla","text":"Volvamos a una cita. El informe abre el video en el segundo que registramos.","action":"reopen-citation"},{"at":174,"section":"El producto en pantalla","text":"Aquí está la exportación en HTML. El archivo conserva las citas y los videos.","action":"show-export"},{"at":180,"section":"Quién paga y por qué","text":"La primera compra que queremos probar es un ciclo de monitoreo de un canal durante cuatro jornadas de fútbol. La analista usa el expediente. Quien administra el presupuesto de investigación decide si contrata el servicio. La organización pagaría para ahorrarse el trabajo de buscar, conservar y comprobar cada pieza."},{"at":203,"section":"Quién paga y por qué","text":"Publicaremos los hallazgos de interés público y cobraremos por el seguimiento del canal y la entrega recurrente de material listo para citar. El equipo conservará el control editorial. Los ingresos de SinAzar vendrán de las organizaciones que contraten el servicio y excluirán los de las casas de apuestas."},{"at":225,"section":"Qué demostraría que puede crecer","text":"Hoy tenemos un prototipo con grabaciones reales. En el piloto vamos a comparar cuánto tarda una analista en encontrar y comprobar una pieza con SinAzar frente a su método habitual. Queremos ver si usa una cita en su informe."},{"at":243,"section":"Qué demostraría que puede crecer","text":"También queremos ver si la organización vuelve a pagar por la actualización y cuántas horas nos cuesta producirla. La prueba de escala es que un segundo cliente compre la misma cobertura con poco trabajo adicional."},{"at":258,"section":"Qué demostraría que puede crecer","text":"El mercado inicial depende de cuántas organizaciones hacen este trabajo, con qué frecuencia y cuánto pagan por resolverlo. Si la misma cobertura sirve a varios compradores en México, podremos probar si el método funciona en otro país de América Latina."},{"at":275,"section":"La petición","text":"Buscamos una presentación con una organización de derechos de la infancia que tenga un informe en marcha y acceso a quien decide el presupuesto. Queremos venderle un primer ciclo, ver si usa nuestra evidencia y ofrecerle la siguiente actualización. Esa es la prueba que queremos hacer ahora."}];
+<script>window.SinazarDemoSources = [{"id":"demo-bono","kind":"document","demoOnly":true,"round":3,"relation":"Sin confirmar","title":"Bono al medio tiempo","brand":"Operador ficticio A","entity":"Club de muestra Norte vs. Club de muestra Valle","publisher":"Canal Demo Deportes","date":"2026-11-15","dateLabel":"15 nov 2026","minute":"00:46:18","cues":[],"moments":[],"sourceContext":"Captura ficticia del medio tiempo en Canal Demo Deportes. El registro identifica el corte de la transmisión en el que se mencionó el bono.","excerpt":"En este medio tiempo, Operador ficticio A presenta su bono de la jornada.","finding":"La captura simulada ubica la mención del bono al medio tiempo y conserva quién la difundió, la fecha y el minuto.","placement":"Mención del presentador al medio tiempo","scope":"La pieza simulada permite ubicar la mención. Para confirmar el vínculo comercial o medir exposición de menores harían falta otras fuentes."},{"id":"demo-app","kind":"document","demoOnly":true,"round":4,"relation":"Sin confirmar","title":"Mención de la app durante el partido","brand":"Operador ficticio A","entity":"Club de muestra Puerto vs. Club de muestra Norte","publisher":"Canal Demo Deportes","date":"2026-11-22","dateLabel":"22 nov 2026","minute":"01:12:07","cues":[],"moments":[],"sourceContext":"Captura ficticia de una cartela sobre el marcador durante el segundo tiempo en Canal Demo Deportes.","excerpt":"Consulta la app de Operador ficticio A.","finding":"La cartela simulada menciona la app de la misma marca ficticia en otra jornada.","placement":"Cartela sobre el marcador","scope":"La cartela simulada identifica la marca y el contexto de emisión. El acuerdo comercial sigue sin confirmar."},{"id":"demo-cortinilla","kind":"document","demoOnly":true,"round":1,"relation":"Confirmado","title":"Crédito de patrocinio en la previa","brand":"Operador ficticio B","entity":"Club de muestra Norte vs. Club de muestra Puerto","publisher":"Canal Demo Deportes","date":"2026-11-01","dateLabel":"1 nov 2026","minute":"00:04:36","cues":[],"moments":[],"sourceContext":"Captura ficticia de la cortinilla que abre la previa en Canal Demo Deportes. El crédito identifica al patrocinador del segmento.","excerpt":"La previa cuenta con el patrocinio de Operador ficticio B.","finding":"La cortinilla simulada acredita un patrocinio de ese segmento en el escenario ficticio.","placement":"Cortinilla de apertura","scope":"El crédito ficticio se refiere al segmento de la previa."},{"id":"demo-promocion-previa","kind":"document","demoOnly":true,"round":1,"relation":"Sin confirmar","title":"Promoción en el análisis previo","brand":"Operador ficticio C","entity":"Club de muestra Norte vs. Club de muestra Puerto","publisher":"Canal Demo Deportes","date":"2026-11-01","dateLabel":"1 nov 2026","minute":"00:18:52","cues":[],"moments":[],"sourceContext":"Captura ficticia de un anuncio leído durante el análisis previo en Canal Demo Deportes.","excerpt":"Operador ficticio C anuncia su promoción para la jornada.","finding":"La mención simulada registra la promoción antes del partido.","placement":"Mención de voz en el análisis previo","scope":"La grabación ficticia contiene la mención. El acuerdo comercial sigue sin confirmar."},{"id":"demo-rotulo","kind":"document","demoOnly":true,"round":2,"relation":"Sin confirmar","title":"Rótulo de promoción durante la transmisión","brand":"Operador ficticio B","entity":"Club de muestra Valle vs. Club de muestra Puerto","publisher":"Canal Demo Deportes","date":"2026-11-08","dateLabel":"8 nov 2026","minute":"00:34:11","cues":[],"moments":[],"sourceContext":"Captura ficticia de un rótulo promocional en la parte inferior de la transmisión de Canal Demo Deportes.","excerpt":"Promoción de jornada de Operador ficticio B.","finding":"El rótulo simulado sitúa una promoción de la marca durante el primer tiempo.","placement":"Rótulo inferior en el primer tiempo","scope":"El rótulo ficticio documenta la presencia de la marca en ese momento. El acuerdo comercial sigue sin confirmar."},{"id":"demo-resumen","kind":"document","demoOnly":true,"round":2,"relation":"Confirmado","title":"Patrocinio del resumen de jugadas","brand":"Operador ficticio C","entity":"Club de muestra Valle vs. Club de muestra Puerto","publisher":"Canal Demo Deportes","date":"2026-11-08","dateLabel":"8 nov 2026","minute":"01:48:04","cues":[],"moments":[],"sourceContext":"Captura ficticia del crédito que precede al resumen de jugadas en Canal Demo Deportes.","excerpt":"Resumen de jugadas patrocinado por Operador ficticio C.","finding":"El crédito simulado identifica a la marca como patrocinadora del resumen de jugadas.","placement":"Placa de apertura del resumen","scope":"El crédito ficticio se refiere al resumen de esta jornada."},{"id":"demo-marcador","kind":"document","demoOnly":true,"round":3,"relation":"Confirmado","title":"Crédito de patrocinio junto al marcador","brand":"Operador ficticio B","entity":"Club de muestra Norte vs. Club de muestra Valle","publisher":"Canal Demo Deportes","date":"2026-11-15","dateLabel":"15 nov 2026","minute":"01:06:33","cues":[],"moments":[],"sourceContext":"Captura ficticia del gráfico de marcador que Canal Demo Deportes emite en el segundo tiempo.","excerpt":"Marcador patrocinado por Operador ficticio B.","finding":"El gráfico simulado acredita a la marca como patrocinadora del marcador.","placement":"Crédito en el gráfico del marcador","scope":"El crédito ficticio acredita el patrocinio del marcador en la pieza de muestra."},{"id":"demo-cierre","kind":"document","demoOnly":true,"round":4,"relation":"Confirmado","title":"Patrocinio en los créditos de cierre","brand":"Operador ficticio C","entity":"Club de muestra Puerto vs. Club de muestra Norte","publisher":"Canal Demo Deportes","date":"2026-11-22","dateLabel":"22 nov 2026","minute":"01:55:23","cues":[],"moments":[],"sourceContext":"Captura ficticia de los créditos que cierran el programa después del partido en Canal Demo Deportes.","excerpt":"Programa patrocinado por Operador ficticio C.","finding":"Los créditos simulados identifican el patrocinio del programa.","placement":"Créditos de cierre del programa","scope":"El crédito corresponde al programa ficticio de esta jornada."}];
 (() => {
   "use strict";
 
@@ -1145,218 +1210,6 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
 
   window.SinazarPitchClock = { create };
 })();
-
-(() => {
-  "use strict";
-
-  const styles = `
-    * { box-sizing: border-box; }
-    :root { color-scheme: dark; background: #171d2f; color: #f6f3e9; font: 16px/1.45 system-ui, sans-serif; }
-    body { margin: 0; }
-    [hidden] { display: none !important; }
-    button { font: inherit; color: inherit; border: 1px solid #667064; border-radius: 6px; background: transparent; cursor: pointer; }
-    button:focus-visible { outline: 2px solid #c5d0fe; outline-offset: 3px; }
-    button:disabled { opacity: .44; cursor: default; }
-    .prompter { max-width: 90rem; margin: auto; padding: clamp(1rem, 4vw, 2.75rem); }
-    header { display: flex; gap: .75rem; align-items: baseline; justify-content: space-between; }
-    h1 { margin: 0; font-size: 1rem; font-weight: 650; }
-    .secondary { color: #c4cabd; }
-    .clock, .chapter-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
-    progress { display: block; width: 100%; height: .45rem; margin: .75rem 0 1rem; accent-color: #bbc8fc; }
-    .controls { display: flex; flex-wrap: wrap; gap: .55rem; }
-    .controls button { min-height: 2.5rem; padding: .35rem .7rem; }
-    .controls .primary { background: #bbc8fc; border-color: #bbc8fc; color: #171d2f; font-weight: 750; }
-    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem); gap: clamp(1rem, 4vw, 3rem); margin-top: 1.75rem; }
-    .section { margin: 0 0 .55rem; color: #bbc8fc; font-size: .95rem; font-weight: 650; }
-    .current { margin: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: clamp(1.75rem, 4.7vw, 3.35rem); line-height: 1.2; font-weight: 550; }
-    .presenter-action { margin: 1rem 0 0; color: #bbc8fc; }
-    .up-next { border-top: 1px solid #4b5247; margin-top: 1.5rem; padding-top: .85rem; }
-    .up-next h2, nav h2 { font-size: .9rem; margin: 0 0 .45rem; }
-    .up-next p { margin: 0; }
-    .chapter-list { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
-    .chapter-list button { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem; width: 100%; padding: .5rem; text-align: left; font-size: .85rem; }
-    .chapter-list button[aria-current="step"] { background: #273658; border-color: #8497d5; }
-    .chapter-time { color: #c4cabd; }
-    @media (max-width: 42rem) { .layout { grid-template-columns: 1fr; } }
-  `;
-
-  function element(document, tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text) node.textContent = text;
-    return node;
-  }
-
-  function setText(node, value) {
-    if (node.textContent !== value) node.textContent = value;
-  }
-
-  function formatTime(seconds) {
-    const whole = Math.max(0, Math.floor(seconds));
-    const minutes = String(Math.floor(whole / 60)).padStart(2, "0");
-    return `${minutes}:${String(whole % 60).padStart(2, "0")}`;
-  }
-
-  function preview(text) {
-    const line = text?.replace(/\s+/g, " ").trim() || "";
-    if (line.length <= 105) return line;
-    const end = line.lastIndexOf(" ", 102);
-    return `${line.slice(0, end > 60 ? end : 102)}…`;
-  }
-
-  function create({ onToggle, onStep, onSeek, onRestart } = {}) {
-    let popup = null;
-    let view = null;
-    let state = null;
-
-    function mount(document) {
-      const make = (tag, className, text) => element(document, tag, className, text);
-      const button = (text, action, className) => {
-        const node = make("button", className, text);
-        node.type = "button";
-        node.addEventListener("click", action);
-        return node;
-      };
-      document.documentElement.lang = "es-MX";
-      const viewport = make("meta");
-      viewport.name = "viewport";
-      viewport.content = "width=device-width, initial-scale=1";
-      document.head.replaceChildren(viewport, make("style", "", styles));
-      document.title = "Guion de presentación · sinazar.bet";
-
-      const root = make("main", "prompter");
-      const header = make("header");
-      const clock = make("span", "clock");
-      header.append(make("h1", "", "Guion de presentación"), clock);
-      const progress = make("progress");
-      progress.setAttribute("aria-label", "Tiempo del pitch");
-      const controls = make("div", "controls");
-      const toggle = button("Reproducir", () => onToggle?.(), "primary");
-      const previous = button("Anterior", () => onStep?.(-1));
-      const nextButton = button("Siguiente", () => onStep?.(1));
-      const restart = button("Reiniciar", () => onRestart?.());
-      toggle.setAttribute("aria-keyshortcuts", "Space");
-      previous.setAttribute("aria-keyshortcuts", "ArrowLeft");
-      nextButton.setAttribute("aria-keyshortcuts", "ArrowRight");
-      controls.append(toggle, previous, nextButton, restart);
-
-      const layout = make("div", "layout");
-      const speaker = make("section");
-      speaker.setAttribute("aria-label", "Texto para presentar");
-      const section = make("p", "section");
-      const current = make("p", "current");
-      const action = make("p", "presenter-action");
-      const upcoming = make("section", "up-next");
-      const nextTitle = make("h2");
-      const nextLine = make("p", "secondary");
-      upcoming.append(nextTitle, nextLine);
-      speaker.append(section, current, action, upcoming);
-
-      const chapterNav = make("nav");
-      chapterNav.setAttribute("aria-label", "Capítulos del pitch");
-      const chapterList = make("ol", "chapter-list");
-      chapterNav.append(make("h2", "", "Capítulos"), chapterList);
-      layout.append(speaker, chapterNav);
-      root.append(header, progress, controls, layout);
-      document.body.replaceChildren(root);
-
-      document.addEventListener("keydown", (event) => {
-        const target = event.target;
-        if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-            target?.isContentEditable || target?.closest?.("button, input, select, textarea, summary")) return;
-        if (event.key === " ") onToggle?.();
-        else if (event.key === "ArrowLeft") onStep?.(-1);
-        else if (event.key === "ArrowRight") onStep?.(1);
-        else return;
-        event.preventDefault();
-      });
-
-      return {
-        clock, progress, toggle, previous, nextButton, section, current, action, upcoming, nextTitle, nextLine,
-        chapterNav, chapterList, chapters: [], make, button,
-      };
-    }
-
-    function renderChapters(sections, elapsed) {
-      if (view.chapters.length !== sections.length || view.chapters.some((chapter, index) =>
-        chapter.at !== sections[index].at || chapter.section !== sections[index].section)) {
-        view.chapterList.replaceChildren();
-        view.chapters = sections.map(({ at, section }) => {
-          const item = view.make("li");
-          const chapterButton = view.button("", () => onSeek?.(at));
-          chapterButton.append(view.make("span", "chapter-time", formatTime(at)), view.make("span", "", section));
-          item.append(chapterButton);
-          view.chapterList.append(item);
-          return { at, section, button: chapterButton };
-        });
-      }
-      const active = view.chapters.findLastIndex(chapter => chapter.at <= elapsed);
-      if (view.chapterNav.hidden !== !sections.length) view.chapterNav.hidden = !sections.length;
-      view.chapters.forEach(({ button }, index) => {
-        const expected = index === active;
-        if (button.hasAttribute("aria-current") === expected) return;
-        if (expected) button.setAttribute("aria-current", "step");
-        else button.removeAttribute("aria-current");
-      });
-    }
-
-    function render() {
-      const { elapsed = 0, duration = 300, playing, index = -1, sections = [], cue, next } = state || {};
-      const whole = Math.max(0, Math.floor(elapsed));
-      setText(view.clock, `${formatTime(whole)} / ${formatTime(duration)}`);
-      if (view.progress.max !== duration) view.progress.max = duration;
-      if (view.progress.value !== whole) view.progress.value = whole;
-      setText(view.toggle, playing ? "Pausar" : "Reproducir");
-      if (view.previous.disabled !== (index <= 0)) view.previous.disabled = index <= 0;
-      if (view.nextButton.disabled !== !next) view.nextButton.disabled = !next;
-      setText(view.section, cue?.section || "");
-      setText(view.current, cue?.text || "El guion aparecerá al comenzar el pitch.");
-      const action = cue?.hint || "";
-      setText(view.action, action);
-      if (view.action.hidden !== !action) view.action.hidden = !action;
-      if (view.upcoming.hidden !== !next) view.upcoming.hidden = !next;
-      if (next) {
-        setText(view.nextTitle, `Siguiente · ${formatTime(next.at)}`);
-        setText(view.nextLine, preview(next.text));
-      }
-      renderChapters(sections, elapsed);
-    }
-
-    function close() {
-      if (popup && !popup.closed) popup.close();
-      popup = view = null;
-    }
-
-    function open() {
-      try {
-        if (popup && !popup.closed) {
-          popup.focus();
-          return true;
-        }
-        popup = window.open("about:blank", "sinazar-pitch-prompter", "popup,width=980,height=730");
-        if (!popup) return false;
-        view = mount(popup.document);
-        render();
-        popup.focus();
-        return true;
-      } catch {
-        close();
-        return false;
-      }
-    }
-
-    function update(nextState) {
-      state = nextState;
-      if (popup?.closed) popup = view = null;
-      if (view) render();
-    }
-
-    window.addEventListener("pagehide", close);
-    return { open, update, close };
-  }
-
-  window.SinazarPrompter = { create };
-})();
 </script>
 <script>(() => {
   "use strict";
@@ -1364,9 +1217,16 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
   const $ = (id) => document.getElementById(id);
   const library = window.SinazarLibrary;
   const sources = new Map(window.SinazarSeed.map((source) => [source.id, source]));
+  const demoSources = new Map(window.SinazarDemoSources.sort((a, b) => a.round - b.round)
+    .map((source) => [source.id, source]));
   const seed = window.SinazarSeed.find((source) => source.kind === "video");
   const saved = new Map();
   let demoEntries = null;
+  let previousWorkspace = null;
+  let selectedRound = 0;
+  let demoRelation = "";
+  let demoExportUrl = "";
+  let demoExportVersion = 0;
   let query = "";
   let filter = "all";
   let sourceId = seed.id;
@@ -1380,7 +1240,6 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
   let subtitlesOn = true;
   let statusTimer;
   let viewToken = 0;
-  let guidedEnd = null;
   let tourTarget = null;
   let tooltipTimer;
   let pressTimer;
@@ -1399,7 +1258,11 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
     result.addEventListener("click", click);
     return result;
   };
-  const text = (id, value) => { $(id).textContent = value ?? ""; };
+  const text = (id, value) => {
+    const target = $(id);
+    const next = String(value ?? "");
+    if (target.textContent !== next) target.textContent = next;
+  };
   const plain = (value) => String(value ?? "").normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
   const uid = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const clock = (time) => {
@@ -1417,7 +1280,8 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
       .format(new Date(`${source.date}T00:00:00Z`));
   };
   const isVideo = (source) => source?.kind === "video";
-  const current = () => sources.get(sourceId);
+  const activeSources = () => demoEntries ? demoSources : sources;
+  const current = () => activeSources().get(sourceId);
   const entries = () => demoEntries ?? saved;
   const countLabel = (n, singular, plural) => `${n} ${n === 1 ? singular : plural}`;
   const sourceMeta = (source) => {
@@ -1445,7 +1309,9 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
   }
 
   function findSources() {
-    return [...sources.values()].flatMap((source) => {
+    return [...activeSources().values()].flatMap((source) => {
+      if (source.demoOnly && ((selectedRound && source.round !== selectedRound)
+        || (demoRelation && source.relation !== demoRelation))) return [];
       if (filter !== "all" && source.kind !== filter) return [];
       if (!query.trim()) return [{ source }];
       const matched = sourceMoments(source).find((item) => matchWords(`${item.title} ${item.finding} ${item.format}`));
@@ -1476,17 +1342,18 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
       });
       row.dataset.sourceId = source.id;
       row.setAttribute("aria-pressed", String(source.id === sourceId));
-      row.append(element("strong", "", source.brand));
+      row.append(element("strong", "", source.demoOnly ? source.title : source.brand));
       const label = element("span", "source-sub");
       if (target && Number.isFinite(target.item.start)) label.append(element("span", "match-time", clock(target.item.start)));
       const description = element("span");
-      const content = match?.length > 85 ? `${match.slice(0, 84)}…` : match ?? source.entity ?? source.title;
+      const content = match?.length > 85 ? `${match.slice(0, 84)}…` : match ?? (source.demoOnly
+        ? `Jornada ${source.round} · ${source.relation}` : source.entity ?? source.title);
       matchedText(description, content);
       label.append(description);
       row.append(label);
       const type = element("span", "source-sub");
       type.textContent = `${isVideo(source) ? "Video" : "Comunicado"} · ${dateText(source)}`;
-      row.append(type);
+      if (!source.demoOnly) row.append(type);
       const listItem = element("li");
       listItem.append(row);
       return listItem;
@@ -1569,7 +1436,6 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
   function syncMedia(source) {
     if (mediaId === source?.id) return;
     player.pause();
-    guidedEnd = null;
     if (mediaObjectUrl) {
       URL.revokeObjectURL(mediaObjectUrl);
       mediaObjectUrl = "";
@@ -1589,18 +1455,12 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
     $("media-link").download = source.filename || "grabacion.mp4";
   }
 
-  function seek(time, autoplay = false, end = null) {
+  function seek(time) {
     const token = ++viewToken;
-    guidedEnd = null;
     if (!Number.isFinite(time) || !isVideo(current())) return;
     const jump = () => {
       if (token !== viewToken || !isVideo(current())) return;
       player.currentTime = Math.min(time, Number.isFinite(player.duration) ? player.duration : time);
-      if (autoplay) {
-        guidedEnd = Number.isFinite(end) && end > time ? end : null;
-        player.muted = true;
-        player.play().catch(() => {});
-      }
     };
     if (player.readyState > 0) jump();
     else player.addEventListener("loadedmetadata", jump, { once: true });
@@ -1619,14 +1479,19 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
     $("video-body").hidden = !video;
     $("document-body").hidden = !source || video;
     $("missing-source").hidden = Boolean(source);
-    text("source-title", source ? `${source.brand} / ${source.entity || source.title}` : "Sin coincidencias");
-    text("source-meta", source ? sourceMeta(source) : "");
+    const simulated = Boolean(source?.demoOnly);
+    $("demo-document").hidden = !simulated;
+    $("demo-source-card").hidden = true;
+    $("demo-citation-card").hidden = true;
+    $("demo-open-source").setAttribute("aria-expanded", "false");
+    text("source-title", !source ? "Sin coincidencias" : simulated ? source.title : `${source.brand} / ${source.entity || source.title}`);
+    text("source-meta", simulated ? `Jornada ${source.round} · Transmisión simulada` : source ? sourceMeta(source) : "");
     syncMedia(video ? source : null);
     if (video) {
       seek(selection?.item.start ?? 0);
       renderReview();
     } else if (source) {
-      text("document-title", source.title);
+      text("document-title", simulated ? source.placement : source.title);
       text("document-quote", source.excerpt || source.finding);
       $("document-figure").hidden = !source.photo;
       if (source.photo) {
@@ -1703,7 +1568,16 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
     text("empty-evidence", source ? emptyDraft : "Selecciona una fuente del archivo.");
     if (entry) {
       const buttonLabel = entries().has(entry.id) ? "Ver en el informe" : "Añadir al informe";
-      text("evidence-time", span(entry) || (isVideo(source) ? "Transcripción" : "Documento"));
+      const simulated = Boolean(source.demoOnly);
+      $("demo-evidence-meta").hidden = !simulated;
+      $("evidence-source-row").hidden = simulated;
+      text("evidence-time", simulated ? `Jornada ${source.round} · ${source.minute}` : span(entry) || (isVideo(source) ? "Transcripción" : "Documento"));
+      if (simulated) {
+        text("demo-publisher", source.publisher);
+        text("demo-date", dateText(source));
+        text("demo-minute", source.minute);
+        text("demo-link-status", source.relation);
+      }
       text("evidence-title", entry.title);
       text("evidence-finding", entry.finding);
       text("evidence-quote", entry.quote);
@@ -1720,7 +1594,7 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
     text("dossier-count", report.length);
     $("recent").hidden = !report.length;
     $("recent-list").replaceChildren(...report.slice(-2).reverse().map((entry) => {
-      const source = sources.get(entry.sourceId);
+      const source = activeSources().get(entry.sourceId);
       return element("li", "", `${source?.brand ?? ""}${span(entry) ? ` · ${span(entry)}` : ""} · ${entry.title}`);
     }));
   }
@@ -1733,6 +1607,7 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
     }
     if (target === saved) await library.saveEntry(entry);
     target.set(entry.id, entry);
+    if (target === demoEntries) clearDemoExport();
     renderEvidence();
     if (view === "report") renderReport();
     if (!quiet) notify("Evidencia añadida al informe.");
@@ -1752,8 +1627,9 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
     }
   }
 
-  function viewEvidence(entry, interactive = true) {
-    if (interactive) pauseForInteraction();
+  function viewEvidence(entry) {
+    pauseForInteraction();
+    if (demoEntries) resetDemoFilters();
     query = "";
     $("search").value = "";
     setFilter("all");
@@ -1761,15 +1637,14 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
       ? { ...entry, id: entry.id.split(":").at(-1), text: entry.quote }
       : { ...entry, id: entry.id.split(":").at(-1) };
     openSource(entry.sourceId, { kind: entry.kind, item });
-    if (interactive) {
-      $("source-title").tabIndex = -1;
-      $("source-title").focus({ preventScroll: true });
-    }
+    $("source-title").tabIndex = -1;
+    $("source-title").focus({ preventScroll: true });
   }
 
   function renderReport() {
     const report = [...entries().values()].sort((a, b) => a.createdAt - b.createdAt);
     const total = new Set(report.map((entry) => entry.sourceId)).size;
+    text("report-title", demoEntries ? "Informe de muestra" : "Informe de investigación");
     text("report-summary", `${countLabel(report.length, "hallazgo", "hallazgos")} · ${countLabel(total, "fuente", "fuentes")}`);
     $("copy-report").disabled = !report.length;
     $("export-report").disabled = !report.length;
@@ -1778,11 +1653,11 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
       return;
     }
     $("report-list").replaceChildren(...report.map((entry) => {
-      const source = sources.get(entry.sourceId);
+      const source = activeSources().get(entry.sourceId);
       if (!source) return element("p", "empty", "No se encontró la fuente original de este hallazgo.");
       const article = element("article", "report-entry");
       const origin = element("div");
-      origin.append(element("strong", "", source.brand), element("p", "meta", span(entry) || dateText(source)));
+      origin.append(element("strong", "", source.brand), element("p", "meta", source.demoOnly ? `Jornada ${source.round} · ${source.minute}` : span(entry) || dateText(source)));
       const evidence = element("div");
       evidence.append(element("h3", "", entry.title), element("p", "", entry.finding));
       if (entry.quote) evidence.append(element("p", "", `«${entry.quote}»`));
@@ -1794,6 +1669,7 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
         try {
           if (entries() === saved) await library.deleteEntry(entry.id);
           entries().delete(entry.id);
+          if (demoEntries) clearDemoExport();
           renderRecent();
           renderReport();
           $("report-title").tabIndex = -1;
@@ -1888,229 +1764,189 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
   });
   player.addEventListener("pointerdown", () => pauseForInteraction());
 
-  const pitchCues = window.SinazarPitch;
-  const pitchDuration = 300;
-  const leadTime = .8;
-  const pitchSections = pitchCues.filter((cue, index) => index === 0 || cue.section !== pitchCues[index - 1].section);
-  let pitchIndex = -1;
-  let actionDone = false;
-  let pitchDirty = false;
-  let lastPublished = "";
+  const demoDuration = 60;
+  let nextDemoStep = 0;
+  let currentDemoStep = null;
+  let stepDone = false;
 
-  const pitchClock = window.SinazarPitchClock.create({
-    duration: pitchDuration,
-    onTime: updatePitch,
-    onEnd: clearTourPointer
+  const demoClock = window.SinazarPitchClock.create({
+    duration: demoDuration,
+    onTime: updateDemo,
+    onEnd: () => {
+      clearTourPointer();
+      text("tour", "Repetir demostración");
+    }
   });
 
-  const prompter = window.SinazarPrompter.create({
-    onToggle: togglePitch,
-    onStep: stepPitch,
-    onSeek: seekPitch,
-    onRestart: restartPitch
-  });
-
-  function resetPitchWorkspace() {
-    demoEntries = new Map();
-    query = "";
-    $("search").value = "";
-    setFilter("all");
-    openSource(seed.id);
-    setCaptions(true);
+  function changeRelation(value) {
+    demoRelation = value;
+    $("demo-relation").value = value;
+    search(query, false);
   }
 
-  function savePitchEvidence() {
-    player.pause();
-    guidedEnd = null;
-    if (current() && selection) void saveEntry(asEntry(current(), selection), { quiet: true });
-  }
-
-  const pitchActions = {
-    prepare: { run: () => openSource(seed.id) },
-    "search-caliente": {
-      target: "#search", hint: "Busca «Sepúlveda» en el archivo.",
-      run: () => search("Sepúlveda")
-    },
-    "clip-caliente": {
-      target: '[data-moment-id="sepulveda"]', hint: "Abre el fragmento en 00:15.", clip: true,
-      run: playSelectedClip
-    },
-    "save-caliente": {
-      target: "#save-evidence", hint: "Guarda la grabación con el intervalo citado.",
-      run: savePitchEvidence
-    },
-    "search-draftkings": {
-      target: "#search", hint: "Busca «50 estados» en las fuentes.",
-      run: () => search("50 estados")
-    },
-    "clip-draftkings": {
-      target: '[data-moment-id="territorio"]', hint: "Comprueba la referencia a EE. UU. en 00:19.", clip: true,
-      run: playSelectedClip
-    },
-    "save-draftkings": {
-      target: "#save-evidence", hint: "Añade el segundo hallazgo con su contexto.",
-      run: savePitchEvidence
-    },
-    "open-report": {
-      target: "#nav-report", hint: "Las dos citas quedan en el mismo informe.",
-      run: () => setView("report")
-    },
-    "reopen-citation": {
-      target: ".report-entry .entry-actions button", hint: "Vuelve al segundo citado desde el informe.",
-      run: () => {
-        const firstEntry = entries().values().next().value;
-        if (firstEntry) viewEvidence(firstEntry, false);
-      }
-    },
-    "show-export": {
-      target: "#export-report", hint: "El HTML adjunta los clips y sus referencias.",
-      enter: () => setView("report")
+  function resetDemoFilters() {
+    demoRelation = "";
+    selectedRound = 0;
+    $("demo-relation").value = "";
+    for (const control of $("demo-rounds").querySelectorAll("button")) {
+      control.setAttribute("aria-pressed", "false");
     }
-  };
-
-  function playSelectedClip(offset, playing) {
-    const item = selection?.item;
-    if (!item || !Number.isFinite(item.start) || !Number.isFinite(item.end)) return;
-    const duration = item.end - item.start;
-    const inClip = offset < duration;
-    seek(item.start + Math.min(offset, Math.max(0, duration - .04)), playing && inClip, item.end);
   }
 
-  function runPitchAction(cue, elapsed, playing, animated) {
-    const action = pitchActions[cue.action];
-    if (!action?.run) return;
-    const press = () => action.run(Math.max(0, elapsed - cue.at - leadTime), playing);
-    if (animated) pressInTour(press);
-    else press();
+  function showDemoSource() {
+    const source = current();
+    if (!source?.demoOnly) return;
+    text("demo-source-meta", `Datos simulados · ${source.publisher} · ${dateText(source)} · ${source.minute}`);
+    text("demo-source-context", source.sourceContext);
+    $("demo-source-card").hidden = false;
+    $("demo-open-source").setAttribute("aria-expanded", "true");
   }
 
-  function getPitchIndex(elapsed) {
-    return Math.max(0, pitchCues.findLastIndex((cue) => cue.at <= elapsed));
+  function citationLine(source) {
+    return `${source.publisher} (${dateText(source)}). «${source.title}» [Transmisión simulada, jornada ${source.round}, ${source.minute}]. SinAzar. Vínculo comercial: ${source.relation.toLowerCase()}.`;
   }
 
-  function enterPitchCue(cue, elapsed) {
-    clearTourPointer();
-    const action = pitchActions[cue.action];
-    action?.enter?.();
-    if (action?.target && elapsed < cue.at + 4) hoverInTour(action.target, action.hint);
+  function revealDemoCitation() {
+    const source = current();
+    if (!source?.demoOnly) return "";
+    const citation = citationLine(source);
+    $("demo-citation-text").value = citation;
+    $("demo-citation-card").hidden = false;
+    return citation;
   }
 
-  function reconstructPitch(elapsed, index) {
-    clearTourPointer();
-    resetPitchWorkspace();
-    for (const cue of pitchCues.slice(0, index)) {
-      pitchActions[cue.action]?.enter?.();
-      runPitchAction(cue, cue.at + leadTime, false, false);
+  function clearDemoExport() {
+    demoExportVersion++;
+    if (demoExportUrl) URL.revokeObjectURL(demoExportUrl);
+    demoExportUrl = "";
+    $("demo-download").removeAttribute("href");
+    $("demo-export").hidden = true;
+  }
+
+  async function prepareDemoExport() {
+    if (!demoEntries?.size) return;
+    const version = ++demoExportVersion;
+    try {
+      const blob = await library.exportReport([...demoEntries.values()], [...demoSources.values()], "Informe de demostración");
+      if (version !== demoExportVersion) return;
+      if (demoExportUrl) URL.revokeObjectURL(demoExportUrl);
+      demoExportUrl = URL.createObjectURL(blob);
+      $("demo-download").href = demoExportUrl;
+      $("demo-export").hidden = false;
+    } catch (error) {
+      if (version === demoExportVersion) notify(error.message);
     }
-    pitchIndex = index;
-    pitchDirty = false;
-    enterPitchCue(pitchCues[index], elapsed);
-    actionDone = elapsed >= pitchCues[index].at + leadTime;
-    if (actionDone) runPitchAction(pitchCues[index], elapsed, pitchClock.isPlaying(), false);
   }
 
-  function updatePitch(elapsed, { reason }) {
+  function saveDemoEvidence(id) {
+    const source = demoSources.get(id);
+    if (source) void saveEntry(asEntry(source, defaultSelection(source)), { quiet: true });
+  }
+
+  const demoSteps = [
+    [0, "#demo-status", "Demostración con datos simulados."],
+    [8.5, "#demo-rounds", "Compara las piezas de cuatro jornadas."],
+    [10, "#demo-relation", "Filtra los vínculos comerciales sin confirmar.", () => changeRelation("Sin confirmar")],
+    [12, '[data-source-id="demo-bono"]', "Abre la mención del bono al medio tiempo.", () => openSource("demo-bono")],
+    [17, "#demo-origin", "Aquí están el emisor, la fecha y el minuto."],
+    [25.5, "#demo-commercial", "La mención figura con vínculo sin confirmar."],
+    [29, "#evidence-finding", "La ficha ubica dónde y cuándo apareció la promoción."],
+    [33.5, "#evidence-scope-row", "Medir el alcance entre adolescentes requiere otra fuente."],
+    [40.5, "#demo-open-source", "Abre el registro de la fuente simulada.", showDemoSource],
+    [42.5, "#demo-copy-citation", "La cita incorpora el origen y el minuto.", revealDemoCitation],
+    [45.5, "#save-evidence", "Añade la primera pieza al informe.", () => saveDemoEvidence("demo-bono")],
+    [46.8, '[data-source-id="demo-app"]', "Selecciona otra pieza de la misma campaña.", () => openSource("demo-app")],
+    [48, "#save-evidence", "Añade la segunda pieza.", () => saveDemoEvidence("demo-app")],
+    [49.25, "#nav-report", "Abre el informe con ambas piezas.", () => setView("report")],
+    [50.5, "#export-report", "Prepara las dos fuentes en un solo archivo.", prepareDemoExport],
+    [54, "#report-list", "Las citas conservan el acceso al registro de cada pieza."]
+  ];
+
+  function updateDemo(elapsed, { reason }) {
     if (!demoEntries) return;
+    text("tour", demoClock.isPlaying() ? "Pausar demostración" : "Reanudar demostración");
     if (reason === "pause") {
-      player.pause();
-      guidedEnd = null;
-      ++viewToken;
+      clearTourPointer();
+      return;
     }
-    const index = getPitchIndex(elapsed);
-    const cue = pitchCues[index];
-    if (reason === "seek" || index < pitchIndex || index > pitchIndex + 1 || (pitchDirty && reason === "play")) {
-      reconstructPitch(elapsed, index);
-    } else if (index !== pitchIndex) {
-      pitchIndex = index;
-      actionDone = false;
-      enterPitchCue(cue, elapsed);
-    } else if (reason === "play" && actionDone && pitchActions[cue.action]?.clip) {
-      runPitchAction(cue, elapsed, true, false);
+    while (nextDemoStep < demoSteps.length && demoSteps[nextDemoStep][0] <= elapsed) {
+      if (currentDemoStep && !stepDone) currentDemoStep[3]?.();
+      currentDemoStep = demoSteps[nextDemoStep++];
+      stepDone = false;
+      const [at, selector, hint] = currentDemoStep;
+      if (elapsed < at + 2) hoverInTour(selector, hint);
     }
-    if (!actionDone && elapsed >= cue.at + leadTime) {
-      actionDone = true;
-      runPitchAction(cue, elapsed, pitchClock.isPlaying(), reason === "tick");
+    if (!currentDemoStep) return;
+    const [at, , , action] = currentDemoStep;
+    if (!stepDone && elapsed >= at + .65) {
+      stepDone = true;
+      if (action) pressInTour(action);
     }
-    if (elapsed >= cue.at + 4 && tourTarget) clearTourPointer();
-    publishPitch(elapsed);
-  }
-
-  function pitchState(elapsed) {
-    const index = getPitchIndex(elapsed);
-    const cue = pitchCues[index];
-    return {
-      elapsed, duration: pitchDuration, playing: pitchClock.isPlaying(), index, sections: pitchSections,
-      cue: { ...cue, hint: pitchActions[cue.action]?.hint }, next: pitchCues[index + 1]
-    };
-  }
-
-  function publishPitch(elapsed = pitchClock.time()) {
-    const state = pitchState(elapsed);
-    const seconds = Math.floor(elapsed);
-    const signature = `${seconds}:${state.playing}:${state.index}:${Boolean(demoEntries)}`;
-    if (lastPublished === signature) return;
-    lastPublished = signature;
-    const playLabel = state.playing ? "Pausar pitch" : !demoEntries ? "Iniciar pitch · 5 min"
-      : elapsed >= pitchDuration ? "Repetir pitch" : "Reanudar pitch";
-    text("tour", playLabel);
-    text("pitch-dialog-play", playLabel);
-    $("pitch-status").hidden = !demoEntries;
-    $("pitch-exit").hidden = !demoEntries;
-    text("pitch-time", `${clock(seconds)} / 05:00`);
-    const section = elapsed === pitchDuration ? "Pitch completo" : state.cue.section;
-    if ($("tour-message").textContent !== section) text("tour-message", section);
-    text("pitch-script-position", `${clock(seconds)}  /  05:00 · ${state.cue.section}`);
-    text("pitch-script-line", state.cue.text);
-    text("pitch-script-next", state.next ? `Siguiente · ${clock(state.next.at)} · ${state.next.text}` : "");
-    $("pitch-chapter").value = String(pitchSections.findLast((chapter) => chapter.at <= elapsed).at);
-    prompter.update(state);
+    if (elapsed >= at + 3.25 && tourTarget && !$("tour-tip").hidden) {
+      $("tour-tip").hidden = true;
+      tourTarget.removeAttribute("data-tour-focus");
+    }
   }
 
   function pauseForInteraction() {
-    if (!demoEntries) return;
-    pitchDirty = true;
-    pitchClock.pause();
+    if (demoClock.isPlaying()) demoClock.pause();
+  }
+
+  function startDemo() {
+    if (!demoEntries) previousWorkspace = { sourceId, selection, view, query, filter, tab };
+    demoEntries = new Map();
+    nextDemoStep = 0;
+    currentDemoStep = null;
+    stepDone = false;
     clearTourPointer();
+    clearDemoExport();
+    resetDemoFilters();
+    query = "";
+    $("search").value = "";
+    setFilter("all");
+    document.body.classList.add("demo-mode");
+    $("demo-filters").hidden = false;
+    $("demo-status").hidden = false;
+    $("demo-exit").hidden = false;
+    $("import-open").disabled = true;
+    text("source-list-title", "Piezas de muestra");
+    openSource("demo-promocion-previa");
+    demoClock.seek(0);
+    demoClock.play();
   }
 
-  function seekPitch(seconds) {
-    if (!demoEntries) resetPitchWorkspace();
-    pitchClock.seek(seconds);
-  }
-
-  function restartPitch() {
-    seekPitch(0);
-    pitchClock.play();
-  }
-
-  function togglePitch() {
-    if (!demoEntries || pitchClock.time() >= pitchDuration) { restartPitch(); return; }
-    if (pitchClock.isPlaying()) pitchClock.pause();
-    else pitchClock.play();
-  }
-
-  function stepPitch(direction) {
-    const index = Math.min(pitchCues.length - 1, Math.max(0, getPitchIndex(pitchClock.time()) + direction));
-    seekPitch(pitchCues[index].at);
+  function toggleDemo() {
+    if (!demoEntries || demoClock.time() >= demoDuration) startDemo();
+    else if (demoClock.isPlaying()) demoClock.pause();
+    else demoClock.play();
   }
 
   function stopDemo() {
-    pitchClock.pause();
+    if (!demoEntries) return;
+    demoClock.pause();
     demoEntries = null;
-    pitchClock.seek(0);
-    pitchIndex = -1;
-    actionDone = false;
-    pitchDirty = false;
+    demoClock.seek(0);
     clearTourPointer();
-    setFilter("all");
-    query = "";
-    $("search").value = "";
-    openSource(seed.id);
-    publishPitch(0);
-  }
-
-  function openPitchScript() {
-    $("pitch-script-dialog").showModal();
+    clearDemoExport();
+    resetDemoFilters();
+    document.body.classList.remove("demo-mode");
+    $("demo-filters").hidden = true;
+    $("demo-status").hidden = true;
+    $("demo-exit").hidden = true;
+    $("import-open").disabled = false;
+    text("tour", "Iniciar demostración");
+    text("source-list-title", "Fuentes");
+    const prior = previousWorkspace;
+    previousWorkspace = null;
+    query = prior?.query ?? "";
+    $("search").value = query;
+    setFilter(prior?.filter ?? "all");
+    openSource(prior?.sourceId ?? seed.id, prior?.selection);
+    if (prior?.tab === "transcript") {
+      tab = "transcript";
+      renderReview();
+    }
+    if (prior?.view === "report") setView("report");
   }
 
   $("search").addEventListener("input", (event) => {
@@ -2135,30 +1971,44 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
     pauseForInteraction();
     setView("archive");
   });
-  $("tour").addEventListener("click", togglePitch);
-  $("pitch-script").addEventListener("click", openPitchScript);
-  $("pitch-exit").addEventListener("click", stopDemo);
-  $("pitch-dialog-play").addEventListener("click", togglePitch);
-  $("pitch-prev").addEventListener("click", () => stepPitch(-1));
-  $("pitch-next").addEventListener("click", () => stepPitch(1));
-  $("pitch-chapter").replaceChildren(...pitchSections.map((chapter) =>
-    new Option(`${clock(chapter.at)} · ${chapter.section}`, String(chapter.at))
-  ));
-  $("pitch-chapter").addEventListener("change", (event) => seekPitch(Number(event.target.value)));
-  $("pitch-popup").addEventListener("click", () => {
-    prompter.update(pitchState(pitchClock.time()));
-    if (prompter.open()) $("pitch-script-dialog").close();
-    else notify("Puedes seguir el guion en esta ventana.");
+  $("tour").addEventListener("click", toggleDemo);
+  $("demo-exit").addEventListener("click", stopDemo);
+  $("demo-relation").addEventListener("change", (event) => {
+    pauseForInteraction();
+    changeRelation(event.target.value);
   });
-  player.addEventListener("timeupdate", () => {
-    if (guidedEnd !== null && player.currentTime >= guidedEnd) {
-      const end = guidedEnd;
-      guidedEnd = null;
-      player.pause();
-      player.currentTime = Math.max(0, end - .04);
+  for (const control of $("demo-rounds").querySelectorAll("button")) {
+    control.addEventListener("click", () => {
+      pauseForInteraction();
+      const round = Number(control.dataset.round);
+      selectedRound = selectedRound === round ? 0 : round;
+      for (const option of $("demo-rounds").querySelectorAll("button")) {
+        option.setAttribute("aria-pressed", String(Number(option.dataset.round) === selectedRound));
+      }
+      search(query, false);
+    });
+  }
+  $("demo-open-source").addEventListener("click", () => {
+    pauseForInteraction();
+    if ($("demo-source-card").hidden) showDemoSource();
+    else {
+      $("demo-source-card").hidden = true;
+      $("demo-open-source").setAttribute("aria-expanded", "false");
     }
-    text("playhead", clock(player.currentTime));
   });
+  $("demo-copy-citation").addEventListener("click", async () => {
+    pauseForInteraction();
+    const citation = revealDemoCitation();
+    if (!citation) return;
+    try {
+      await navigator.clipboard.writeText(citation);
+      notify("Cita copiada.");
+    } catch {
+      $("demo-citation-text").focus();
+      $("demo-citation-text").select();
+    }
+  });
+  player.addEventListener("timeupdate", () => text("playhead", clock(player.currentTime)));
   player.addEventListener("error", () => {
     if (isVideo(current()) && player.getAttribute("src")) notify("No se pudo reproducir la grabación en este navegador.");
   });
@@ -2274,7 +2124,7 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
   $("copy-report").addEventListener("click", async () => {
     try {
       const data = [...entries().values()].map((entry) => {
-        const source = sources.get(entry.sourceId);
+        const source = activeSources().get(entry.sourceId);
         return [`${source.brand} · ${entry.title}`, entry.finding, entry.quote, sourceMeta(source), span(entry), source.filename || source.url].filter(Boolean).join("\n");
       }).join("\n\n");
       await navigator.clipboard.writeText(data);
@@ -2288,11 +2138,11 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
     control.disabled = true;
     text("export-report", "Preparando…");
     try {
-      const blob = await library.exportReport([...entries().values()], [...sources.values()], "Informe de investigación");
+      const blob = await library.exportReport([...entries().values()], [...activeSources().values()], demoEntries ? "Informe de demostración" : "Informe de investigación");
       const link = element("a");
       const url = URL.createObjectURL(blob);
       link.href = url;
-      link.download = "sinazar-informe.html";
+      link.download = demoEntries ? "sinazar-demostracion.html" : "sinazar-informe.html";
       document.body.append(link);
       link.click();
       link.remove();
@@ -2307,7 +2157,6 @@ ${archive ? `<section id="fuentes"><h2>Fuentes citadas</h2>${archive}</section>`
   });
 
   openSource(seed.id);
-  publishPitch(0);
   library.load().then((stored) => {
     for (const source of stored.sources) if (!sources.has(source.id)) sources.set(source.id, source);
     for (const entry of stored.entries) if (!saved.has(entry.id)) saved.set(entry.id, entry);
